@@ -10,12 +10,19 @@ import classes from './NumberInput.module.css';
 
 export interface NumberInputProps
     extends StrictInputProps<MantineNumberInputProps> {
+    /** Tabler icon name shown on the left of the input, e.g. `"IconCurrencyDollar"`. */
     icon?: TablerIconKeys;
+    /** Shows the value but prevents editing. */
     readOnly?: boolean;
+    /** Help text shown in a tooltip next to the label. */
     tooltip?: string;
+    /** Props passed to the label tooltip (e.g. `position`, `multiline`). */
     tooltipProps?: LabelProps['tooltipProps'];
 }
 
+/**
+ * Mantine [NumberInput](https://mantine.dev/core/number-input/) with a help tooltip and a read-only state.
+ */
 const NumberInput = ({
     icon,
     label,

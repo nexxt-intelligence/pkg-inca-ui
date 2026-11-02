@@ -1,27 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import Button from '../Button';
-import Icon from '../Icon';
-import Menu from './index';
+import { Button, Icon, Menu } from '../../..';
 
-export default {
-    argTypes: {
-        position: {
-            control: 'radio',
-            options: ['bottom', 'top', 'left', 'right'],
-            table: { defaultValue: { summary: 'bottom' } }
-        },
-        shadow: {
-            control: 'radio',
-            options: ['xs', 'sm', 'md', 'lg', 'xl'],
-            table: { defaultValue: { summary: 'md' } }
-        }
-    },
-    component: Menu,
-    title: 'UI/Overlays/Menu'
-} as Meta<typeof Menu>;
-
-export const Primary: StoryObj<typeof Menu> = {
+const meta = {
     args: {
         children: <Button>Open Menu</Button>,
         items: [
@@ -41,5 +22,24 @@ export const Primary: StoryObj<typeof Menu> = {
         ],
         position: 'bottom',
         shadow: 'md'
-    }
-};
+    },
+    argTypes: {
+        position: {
+            control: 'radio',
+            options: ['bottom', 'top', 'left', 'right'],
+            table: { defaultValue: { summary: 'bottom' } }
+        },
+        shadow: {
+            control: 'radio',
+            options: ['xs', 'sm', 'md', 'lg', 'xl'],
+            table: { defaultValue: { summary: 'md' } }
+        }
+    },
+    component: Menu,
+    title: 'UI/Overlays/Menu'
+} satisfies Meta<typeof Menu>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Primary: Story = {};

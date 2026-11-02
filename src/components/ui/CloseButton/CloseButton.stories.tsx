@@ -1,8 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import CloseButton from './index';
+import { CloseButton } from '../../..';
 
-export default {
+const meta = {
+    args: {
+        size: 'md',
+        variant: 'subtle'
+    },
     argTypes: {
         disabled: {
             control: 'boolean',
@@ -21,11 +25,9 @@ export default {
     },
     component: CloseButton,
     title: 'UI/Buttons/CloseButton'
-} as Meta<typeof CloseButton>;
+} satisfies Meta<typeof CloseButton>;
 
-export const Primary: StoryObj<typeof CloseButton> = {
-    args: {
-        size: 'md',
-        variant: 'subtle'
-    }
-};
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Primary: Story = {};

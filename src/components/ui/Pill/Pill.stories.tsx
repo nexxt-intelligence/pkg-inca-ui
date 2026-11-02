@@ -1,22 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import * as React from 'react';
+import { Group, Pill, PillGroup, Stack } from '../../..';
+import StoryLabel from '../../../docs/StoryLabel';
 
-import Pill, { PillGroup } from './index';
+const pillSizes = ['xs', 'sm', 'md', 'lg'] as const;
+const pillVariants = ['default', 'contrast'] as const;
 
-const columnStyle: React.CSSProperties = {
-    alignItems: 'center',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 6
-};
-
-const labelStyle: React.CSSProperties = {
-    color: 'var(--text-subtle)',
-    fontSize: 11
-};
-
-export default {
+const meta = {
     args: {
         children: 'Pill',
         disabled: false,
@@ -32,12 +22,12 @@ export default {
         },
         size: {
             control: 'radio',
-            options: ['xs', 'sm', 'md', 'lg'],
+            options: pillSizes,
             table: { defaultValue: { summary: 'sm' } }
         },
         variant: {
             control: 'radio',
-            options: ['default', 'contrast'],
+            options: pillVariants,
             table: { defaultValue: { summary: 'default' } }
         },
         withRemoveButton: {
@@ -47,43 +37,42 @@ export default {
     },
     component: Pill,
     title: 'UI/Data Display/Pill'
-} as Meta<typeof Pill>;
+} satisfies Meta<typeof Pill>;
 
-export const Primary: StoryObj<typeof Pill> = {};
+export default meta;
+type Story = StoryObj<typeof meta>;
 
-export const Variants: StoryObj<typeof Pill> = {
+export const Primary: Story = {};
+
+export const Variants: Story = {
     argTypes: { variant: { table: { disable: true } } },
     render: (args) => (
-        <div style={{ alignItems: 'flex-end', display: 'flex', gap: 16 }}>
-            {(['default', 'contrast'] as const).map((variant) => (
-                <div key={variant} style={columnStyle}>
-                    <Pill {...args} variant={variant}>
-                        {args.children}
-                    </Pill>
-                    <span style={labelStyle}>{variant}</span>
-                </div>
+        <Group align="flex-end" gap="xl">
+            {pillVariants.map((variant) => (
+                <Stack align="center" gap="2xs" key={variant}>
+                    <Pill {...args} variant={variant} />
+                    <StoryLabel>{variant}</StoryLabel>
+                </Stack>
             ))}
-        </div>
+        </Group>
     )
 };
 
-export const Sizes: StoryObj<typeof Pill> = {
+export const Sizes: Story = {
     argTypes: { size: { table: { disable: true } } },
     render: (args) => (
-        <div style={{ alignItems: 'flex-end', display: 'flex', gap: 16 }}>
-            {(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
-                <div key={size} style={columnStyle}>
-                    <Pill {...args} size={size}>
-                        {args.children}
-                    </Pill>
-                    <span style={labelStyle}>{size}</span>
-                </div>
+        <Group align="flex-end" gap="xl">
+            {pillSizes.map((size) => (
+                <Stack align="center" gap="2xs" key={size}>
+                    <Pill {...args} size={size} />
+                    <StoryLabel>{size}</StoryLabel>
+                </Stack>
             ))}
-        </div>
+        </Group>
     )
 };
 
-export const Removable: StoryObj<typeof Pill> = {
+export const Removable: Story = {
     args: {
         withRemoveButton: true
     },
@@ -94,7 +83,7 @@ export const Removable: StoryObj<typeof Pill> = {
     )
 };
 
-export const Group: StoryObj<typeof Pill> = {
+export const WithPillGroup: Story = {
     render: (args) => (
         <PillGroup>
             <Pill {...args}>Research</Pill>

@@ -42,6 +42,10 @@ export const FooterContent = () => {
     );
 };
 
+/**
+ * The Privacy / Terms footer shown at the bottom of `AppShell`, inside Mantine
+ * [AppShell](https://mantine.dev/core/app-shell/)'s footer.
+ */
 const Footer = ({ ...props }: FooterProps) => {
     return (
         <Box className={classes.footer} component="footer" {...props}>

@@ -1,20 +1,7 @@
-import { Meta, StoryObj } from '@storybook/react';
-import * as React from 'react';
+import type { Meta, StoryObj } from '@storybook/react';
 
-import { TablerIconKeys } from '../Icon';
-import Button from './index';
-
-const columnStyle: React.CSSProperties = {
-    alignItems: 'center',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 6
-};
-
-const labelStyle: React.CSSProperties = {
-    color: 'var(--text-subtle)',
-    fontSize: 11
-};
+import { Button, Group, Stack, type TablerIconKeys } from '../../..';
+import StoryLabel from '../../../docs/StoryLabel';
 
 const buttonColors = [
     'primary',
@@ -26,8 +13,16 @@ const buttonColors = [
 ] as const;
 const buttonSizes = ['xs', 'sm', 'md', 'compact-xs', 'compact-sm'] as const;
 const buttonVariants = ['filled', 'subtle', 'outline'] as const;
+const iconOptions = [
+    undefined,
+    'IconPlus',
+    'IconPencil',
+    'IconChevronDown',
+    'IconSettings',
+    'IconTrash'
+];
 
-export default {
+const meta = {
     args: {
         children: 'Button',
         color: 'primary',
@@ -41,7 +36,7 @@ export default {
         children: { control: 'text' },
         color: {
             control: 'radio',
-            options: ['primary', 'green', 'yellow', 'red', 'dark'],
+            options: buttonColors,
             table: { defaultValue: { summary: 'primary' } }
         },
         compact: {
@@ -56,17 +51,7 @@ export default {
             control: 'boolean',
             table: { defaultValue: { summary: 'false' } }
         },
-        leftIcon: {
-            control: 'select',
-            options: [
-                undefined,
-                'IconPlus',
-                'IconPencil',
-                'IconChevronDown',
-                'IconSettings',
-                'IconTrash'
-            ]
-        },
+        leftIcon: { control: 'select', options: iconOptions },
         loading: {
             control: 'boolean',
             table: { defaultValue: { summary: 'false' } }
@@ -76,17 +61,7 @@ export default {
             options: ['xs', 'sm', 'md', 'lg', 'xl'],
             table: { defaultValue: { summary: 'sm' } }
         },
-        rightIcon: {
-            control: 'select',
-            options: [
-                undefined,
-                'IconPlus',
-                'IconPencil',
-                'IconChevronDown',
-                'IconSettings',
-                'IconTrash'
-            ]
-        },
+        rightIcon: { control: 'select', options: iconOptions },
         size: {
             control: 'radio',
             options: buttonSizes,
@@ -100,35 +75,53 @@ export default {
     },
     component: Button,
     title: 'UI/Buttons/Button'
-} as Meta<typeof Button>;
+} satisfies Meta<typeof Button>;
 
-export const Primary: StoryObj<typeof Button> = {};
+export default meta;
+type Story = StoryObj<typeof meta>;
 
-export const Variants: StoryObj<typeof Button> = {
+export const Primary: Story = {};
+
+export const Variants: Story = {
+    argTypes: { variant: { table: { disable: true } } },
+    render: (args) => (
+        <Group align="flex-end" gap="xl">
+            {buttonVariants.map((variant) => (
+                <Stack align="center" gap="2xs" key={variant}>
+                    <Button {...args} variant={variant} />
+                    <StoryLabel>{variant}</StoryLabel>
+                </Stack>
+            ))}
+        </Group>
+    )
+};
+
+export const Sizes: Story = {
+    argTypes: { size: { table: { disable: true } } },
+    render: (args) => (
+        <Group align="flex-end" gap="xl">
+            {buttonSizes.map((size) => (
+                <Stack align="center" gap="2xs" key={size}>
+                    <Button {...args} size={size} />
+                    <StoryLabel>{size}</StoryLabel>
+                </Stack>
+            ))}
+        </Group>
+    )
+};
+
+export const Colors: Story = {
     argTypes: {
         color: { table: { disable: true } },
         variant: { table: { disable: true } }
     },
     render: (args) => (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <Stack gap="md">
             {buttonVariants.map((variant) => (
-                <div
-                    key={variant}
-                    style={{
-                        alignItems: 'center',
-                        display: 'flex',
-                        gap: 12
-                    }}
-                >
-                    <span
-                        style={{
-                            ...labelStyle,
-                            textAlign: 'right',
-                            width: 48
-                        }}
-                    >
+                <Group gap="sm" key={variant}>
+                    <StoryLabel ta="right" w={96}>
                         {variant}
-                    </span>
+                    </StoryLabel>
                     {buttonColors.map((color) => (
                         <Button
                             {...args}
@@ -136,94 +129,51 @@ export const Variants: StoryObj<typeof Button> = {
                             key={color}
                             variant={variant}
                         >
-                            {color.charAt(0).toUpperCase() + color.slice(1)}
+                            {color}
                         </Button>
                     ))}
-                </div>
+                </Group>
             ))}
-        </div>
+        </Stack>
     )
 };
 
-export const Sizes: StoryObj<typeof Button> = {
-    argTypes: { size: { table: { disable: true } } },
-    render: (args) => (
-        <div style={{ alignItems: 'flex-end', display: 'flex', gap: 24 }}>
-            {buttonSizes.map((size) => (
-                <div key={size} style={columnStyle}>
-                    <Button {...args} size={size}>
-                        Button
-                    </Button>
-                    <span style={labelStyle}>{size}</span>
-                </div>
-            ))}
-        </div>
-    )
-};
+const iconCombos: {
+    children: string;
+    leftIcon?: TablerIconKeys;
+    rightIcon?: TablerIconKeys;
+}[] = [
+    { children: 'leftIcon', leftIcon: 'IconPlus' },
+    { children: 'rightIcon', rightIcon: 'IconChevronDown' },
+    { children: 'both', leftIcon: 'IconSend', rightIcon: 'IconChevronRight' }
+];
 
-export const WithIcons: StoryObj<typeof Button> = {
+export const WithIcons: Story = {
     argTypes: {
         leftIcon: { table: { disable: true } },
         rightIcon: { table: { disable: true } },
         size: { table: { disable: true } }
     },
-    render: (args) => {
-        const iconCombos = [
-            {
-                children: 'Add Item',
-                label: 'leftIcon',
-                leftIcon: 'IconPlus' as TablerIconKeys,
-                rightIcon: undefined
-            },
-            {
-                children: 'Dropdown',
-                label: 'rightIcon',
-                leftIcon: undefined,
-                rightIcon: 'IconChevronDown' as TablerIconKeys
-            },
-            {
-                children: 'Send',
-                label: 'both',
-                leftIcon: 'IconSend' as TablerIconKeys,
-                rightIcon: 'IconChevronRight' as TablerIconKeys
-            }
-        ] as const;
-        return (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                {buttonSizes.map((size) => (
-                    <div
-                        key={size}
-                        style={{
-                            alignItems: 'center',
-                            display: 'flex',
-                            gap: 12
-                        }}
-                    >
-                        <span
-                            style={{
-                                ...labelStyle,
-                                textAlign: 'right',
-                                width: 48
-                            }}
+    render: (args) => (
+        <Stack gap="md">
+            {buttonSizes.map((size) => (
+                <Group gap="sm" key={size}>
+                    <StoryLabel ta="right" w={96}>
+                        {size}
+                    </StoryLabel>
+                    {iconCombos.map((combo) => (
+                        <Button
+                            {...args}
+                            key={combo.children}
+                            leftIcon={combo.leftIcon}
+                            rightIcon={combo.rightIcon}
+                            size={size}
                         >
-                            {size}
-                        </span>
-                        {iconCombos.map(
-                            ({ children, label, leftIcon, rightIcon }) => (
-                                <Button
-                                    {...args}
-                                    key={label}
-                                    leftIcon={leftIcon}
-                                    rightIcon={rightIcon}
-                                    size={size}
-                                >
-                                    {children}
-                                </Button>
-                            )
-                        )}
-                    </div>
-                ))}
-            </div>
-        );
-    }
+                            {combo.children}
+                        </Button>
+                    ))}
+                </Group>
+            ))}
+        </Stack>
+    )
 };

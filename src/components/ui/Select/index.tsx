@@ -16,21 +16,37 @@ export interface SelectProps
         StrictProps<MantineSelectProps>,
         'comboboxProps' | 'leftSection' | 'onOptionSubmit' | 'renderOption'
     > {
+    /** Props passed to the Mantine Combobox (dropdown position, width, …). */
     comboboxProps?: MantineSelectProps['comboboxProps'];
+    /** Lets the user add a new option by typing it. */
     creatable?: boolean;
+    /** Label of the "create" option. Defaults to `+ Add {query}`. */
     getCreateLabel?: (query: string) => ReactNode;
+    /** Tabler icon name shown on the left of the input, e.g. `"IconSearch"` or `"IconUsers"`. */
     icon?: TablerIconKeys;
+    /** Shows a loader on the right side. */
     loading?: boolean;
+    /** Called with the typed text when a new option is created. Return the new value. */
     onCreate?: (query: string) => string;
+    /** Shows an "add" option that calls this instead of creating a value (e.g. to open a modal). */
     onCreateAction?: () => void;
+    /** Called when an option is picked, with its value. */
     onOptionSubmit?: MantineSelectProps['onOptionSubmit'];
+    /** Custom render function for each option. */
     renderOption?: MantineSelectProps['renderOption'];
+    /** Decides whether the create option is shown for the current query. */
     shouldCreate?: (query: string, items: ComboboxItem[]) => boolean;
+    /** Help text shown in a tooltip next to the label. */
     tooltip?: string;
+    /** Props passed to the label tooltip (e.g. `position`, `multiline`). */
     tooltipProps?: LabelProps['tooltipProps'];
+    /** Renders the dropdown in a portal. */
     withinPortal?: boolean;
 }
 
+/**
+ * Mantine [Select](https://mantine.dev/core/select/) with a help tooltip, a loading state and an "add" option (`creatable` or `onCreateAction`).
+ */
 const Select = ({
     comboboxProps,
     creatable,

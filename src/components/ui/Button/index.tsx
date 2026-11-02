@@ -19,12 +19,19 @@ export interface ButtonProps
         StrictButtonProps<MantineButtonProps>,
         'leftIcon' | 'leftSection' | 'rightIcon' | 'rightSection'
     > {
+    /** Reduces height and horizontal padding. */
     compact?: boolean;
-    // TODO: remove react.element later so only string can be accepted
+    /** Icon before the label: a Tabler icon name, e.g. `"IconPlus"` or `"IconDownload"`. React elements still work but will be removed later. */
     leftIcon?: React.ReactElement | TablerIconKeys;
+    /** Icon after the label: a Tabler icon name, e.g. `"IconChevronDown"` or `"IconArrowRight"`. React elements still work but will be removed later. */
     rightIcon?: React.ReactElement | TablerIconKeys;
 }
 
+/**
+ * Mantine [Button](https://mantine.dev/core/button/) with inca-ui sizes and defaults.
+ *
+ * `leftIcon` / `rightIcon` take a Tabler icon name.
+ */
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     (
         {

@@ -1,25 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import * as React from 'react';
+import { Badge, Group, Stack } from '../../..';
+import StoryLabel from '../../../docs/StoryLabel';
 
-import Badge from './index';
-
-const columnStyle: React.CSSProperties = {
-    alignItems: 'center',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 6
-};
-
-const labelStyle: React.CSSProperties = {
-    color: 'var(--text-subtle)',
-    fontSize: 11
-};
-
-const badgeColors = ['primary', 'green', 'yellow', 'red', 'dark', 'violet'] as const;
+const badgeColors = [
+    'primary',
+    'green',
+    'yellow',
+    'red',
+    'dark',
+    'violet'
+] as const;
+const badgeSizes = ['sm', 'md'] as const;
 const badgeVariants = ['filled', 'light', 'outline', 'dot'] as const;
 
-export default {
+const meta = {
     args: {
         children: 'Badge',
         color: 'primary',
@@ -31,7 +26,7 @@ export default {
         children: { control: 'text' },
         color: {
             control: 'select',
-            options: ['primary', 'green', 'yellow', 'red', 'dark', 'violet'],
+            options: badgeColors,
             table: { defaultValue: { summary: 'primary' } }
         },
         fullWidth: {
@@ -40,46 +35,36 @@ export default {
         },
         size: {
             control: 'radio',
-            options: ['sm', 'md'],
+            options: badgeSizes,
             table: { defaultValue: { summary: 'md' } }
         },
         variant: {
             control: 'radio',
-            options: ['filled', 'light', 'outline', 'dot'],
+            options: badgeVariants,
             table: { defaultValue: { summary: 'filled' } }
         }
     },
     component: Badge,
     title: 'UI/Data Display/Badge'
-} as Meta<typeof Badge>;
+} satisfies Meta<typeof Badge>;
 
-export const Primary: StoryObj<typeof Badge> = {};
+export default meta;
+type Story = StoryObj<typeof meta>;
 
-export const Variants: StoryObj<typeof Badge> = {
+export const Primary: Story = {};
+
+export const Variants: Story = {
     argTypes: {
         color: { table: { disable: true } },
         variant: { table: { disable: true } }
     },
     render: (args) => (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <Stack gap="md">
             {badgeVariants.map((variant) => (
-                <div
-                    key={variant}
-                    style={{
-                        alignItems: 'center',
-                        display: 'flex',
-                        gap: 12
-                    }}
-                >
-                    <span
-                        style={{
-                            ...labelStyle,
-                            textAlign: 'right',
-                            width: 48
-                        }}
-                    >
+                <Group gap="sm" key={variant}>
+                    <StoryLabel ta="right" w={96}>
                         {variant}
-                    </span>
+                    </StoryLabel>
                     {badgeColors.map((color) => (
                         <Badge
                             {...args}
@@ -87,43 +72,39 @@ export const Variants: StoryObj<typeof Badge> = {
                             key={color}
                             variant={variant}
                         >
-                            {color.charAt(0).toUpperCase() + color.slice(1)}
+                            {color}
                         </Badge>
                     ))}
-                </div>
+                </Group>
             ))}
-        </div>
+        </Stack>
     )
 };
 
-export const Sizes: StoryObj<typeof Badge> = {
+export const Sizes: Story = {
     argTypes: { size: { table: { disable: true } } },
     render: (args) => (
-        <div style={{ alignItems: 'flex-end', display: 'flex', gap: 16 }}>
-            {(['sm', 'md'] as const).map((size) => (
-                <div key={size} style={columnStyle}>
-                    <Badge {...args} size={size}>
-                        {args.children}
-                    </Badge>
-                    <span style={labelStyle}>{size}</span>
-                </div>
+        <Group align="flex-end" gap="xl">
+            {badgeSizes.map((size) => (
+                <Stack align="center" gap="2xs" key={size}>
+                    <Badge {...args} size={size} />
+                    <StoryLabel>{size}</StoryLabel>
+                </Stack>
             ))}
-        </div>
+        </Group>
     )
 };
 
-export const Colors: StoryObj<typeof Badge> = {
+export const Colors: Story = {
     argTypes: { color: { table: { disable: true } } },
     render: (args) => (
-        <div style={{ alignItems: 'flex-end', display: 'flex', gap: 16 }}>
+        <Group align="flex-end" gap="xl">
             {badgeColors.map((color) => (
-                <div key={color} style={columnStyle}>
-                    <Badge {...args} color={color}>
-                        {args.children}
-                    </Badge>
-                    <span style={labelStyle}>{color}</span>
-                </div>
+                <Stack align="center" gap="2xs" key={color}>
+                    <Badge {...args} color={color} />
+                    <StoryLabel>{color}</StoryLabel>
+                </Stack>
             ))}
-        </div>
+        </Group>
     )
 };

@@ -2,14 +2,15 @@ import type { Meta, StoryObj } from '@storybook/react';
 
 import { useState } from 'react';
 
-import Radio from './index';
+import { Radio } from '../../..';
 
-export default {
+const meta = {
     args: {
         description: '',
         disabled: false,
         error: '',
         label: 'Radio label',
+        tooltip: '',
         value: '1'
     },
     argTypes: {
@@ -19,13 +20,17 @@ export default {
             table: { defaultValue: { summary: 'false' } }
         },
         error: { control: 'text' },
-        label: { control: 'text' }
+        label: { control: 'text' },
+        tooltip: { control: 'text' }
     },
     component: Radio,
     title: 'UI/Inputs/Radio'
-} as Meta<typeof Radio>;
+} satisfies Meta<typeof Radio>;
 
-export const Primary: StoryObj<typeof Radio> = {};
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Primary: Story = {};
 
 const RadioGroupControlled = (
     args: React.ComponentProps<typeof Radio.Group>

@@ -9,12 +9,19 @@ import classes from './ColorInput.module.css';
 
 export interface ColorInputProps
     extends StrictInputProps<MantineColorInputProps> {
+    /** Content shown in a gray box attached to the left of the input. */
     leftFilledSection?: React.ReactNode;
+    /** Content shown in a gray box attached to the right of the input. */
     rightFilledSection?: React.ReactNode;
+    /** Help text shown in a tooltip next to the label. */
     tooltip?: string;
+    /** Props passed to the label tooltip (e.g. `position`, `multiline`). */
     tooltipProps?: LabelProps['tooltipProps'];
 }
 
+/**
+ * Mantine [ColorInput](https://mantine.dev/core/color-input/) with an optional help `tooltip` next to the label.
+ */
 const ColorInput = ({
     label,
     tooltip,

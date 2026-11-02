@@ -107,7 +107,7 @@ const BLUE: BrandPalette = [
     '#094896'
 ];
 
-// https://v6.mantine.dev/styles/global-styles/
+// https://mantine.dev/theming/theme-object/
 export const theme: MantineThemeOverride = {
     colors: {
         blue: BLUE,

@@ -1,14 +1,17 @@
-import { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
+
 import { useState } from 'react';
 
-import Checkbox from './index';
+import { Checkbox } from '../../..';
 
-export default {
+const meta = {
     args: {
         description: '',
         disabled: false,
         error: '',
         label: 'Checkbox label',
+        size: 'sm',
+        tooltip: '',
         value: 'example'
     },
     argTypes: {
@@ -18,13 +21,22 @@ export default {
             table: { defaultValue: { summary: 'false' } }
         },
         error: { control: 'text' },
-        label: { control: 'text' }
+        label: { control: 'text' },
+        size: {
+            control: 'radio',
+            options: ['xs', 'sm'],
+            table: { defaultValue: { summary: 'sm' } }
+        },
+        tooltip: { control: 'text' }
     },
     component: Checkbox,
     title: 'UI/Inputs/Checkbox'
-} as Meta<typeof Checkbox>;
+} satisfies Meta<typeof Checkbox>;
 
-export const Primary: StoryObj<typeof Checkbox> = {
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Primary: Story = {
     args: {
         checked: false,
         indeterminate: false,

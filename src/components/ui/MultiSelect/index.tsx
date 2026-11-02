@@ -19,21 +19,37 @@ export interface MultiSelectProps
         StrictProps<MantineMultiSelectProps>,
         'onOptionSubmit' | 'renderOption' | 'renderPill'
     > {
+    /** Lets the user add a new option by typing it. */
     creatable?: boolean;
+    /** Label of the "create" option. Defaults to `+ Add {query}`. */
     getCreateLabel?: (query: string) => ReactNode;
+    /** Shows a loader on the right side. */
     loading?: boolean;
+    /** Selected values that can't be removed. They are always shown first. */
     nonRemovableValues?: string[];
+    /** Called with the typed text when a new option is created. Return the new value. */
     onCreate?: (query: string) => string;
+    /** Shows an "add" option that calls this instead of creating a value (e.g. to open a modal). */
     onCreateAction?: () => void;
+    /** Called when an option is picked, with its value. */
     onOptionSubmit?: MantineMultiSelectProps['onOptionSubmit'];
+    /** Custom render function for each option. */
     renderOption?: MantineMultiSelectProps['renderOption'];
+    /** Custom render function for each selected value. */
     renderPill?: MantineMultiSelectProps['renderPill'];
+    /** Decides whether the create option is shown for the current query. */
     shouldCreate?: (query: string, items: ComboboxItem[]) => boolean;
+    /** Help text shown in a tooltip next to the label. */
     tooltip?: string;
+    /** Props passed to the label tooltip (e.g. `position`, `multiline`). */
     tooltipProps?: LabelProps['tooltipProps'];
+    /** Renders the dropdown in a portal. */
     withinPortal?: boolean;
 }
 
+/**
+ * Mantine [MultiSelect](https://mantine.dev/core/multi-select/) with a help tooltip, a loading state, values that can't be removed and an "add" option (`creatable` or `onCreateAction`).
+ */
 const MultiSelect = ({
     clearable,
     comboboxProps,
