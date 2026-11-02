@@ -18,7 +18,7 @@ const ChatInput = ({
 }: ChatInputProps) => {
     return (
         <Stack
-            className={cx(classes.chatInput, disabled && classes.disabled)}
+            className={cx(classes.root, disabled && classes.disabled)}
             gap={0}
         >
             <TextArea

@@ -56,8 +56,7 @@ const Tabs = ({
         <div onClick={(e) => e.stopPropagation()}>
             <MantineTabs
                 classNames={{
-                    list: classes.tabsList,
-                    panel: classes.panel,
+                    list: classes.list,
                     root: classes.root,
                     tab: classes.tab
                 }}

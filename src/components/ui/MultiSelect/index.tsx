@@ -180,9 +180,10 @@ const MultiSelect = ({
             item.option.value === resolvedSearchValue
         ) {
             return (
-                getCreateLabel?.(item.option.value) ?? (
-                    <>+ Add {item.option.value}</>
-                )
+                <span className={classes.createLabel}>
+                    {getCreateLabel?.(item.option.value) ??
+                        `+ Add ${item.option.value}`}
+                </span>
             );
         }
 
@@ -217,10 +218,10 @@ const MultiSelect = ({
     return (
         <MantineMultiSelect
             classNames={{
-                input: classes.multiSelectInput,
-                inputField: classes.multiSelectSearchInput,
-                option: classes.multiSelectOption,
-                pillsList: classes.multiSelectValues
+                input: classes.input,
+                inputField: classes.inputField,
+                option: classes.option,
+                pillsList: classes.pillsList
             }}
             clearable={
                 clearable &&

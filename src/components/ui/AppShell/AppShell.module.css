@@ -1,8 +1,8 @@
-.appShellRoot {
+.root {
     background-color: var(--bg-base);
 }
-.appShellMain {
-    padding-bottom: 1.25rem;
+.main {
+    padding-bottom: var(--spacing-lg);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -16,7 +16,7 @@
 .header {
     border-bottom: none;
     background-color: var(--bg-base);
-    padding-bottom: 1rem;
+    padding-bottom: var(--spacing-md);
 }
 .headerContent {
     position: static;
@@ -32,10 +32,10 @@
 }
 
 /* Mobile header styles */
-.appShellRoot[data-mobile='true'] {
+.root[data-mobile='true'] {
     --app-shell-navbar-width: 85px;
 
-    .appShellMain {
+    .main {
         padding-top: 80px;
     }
     .navbar {
@@ -48,7 +48,7 @@
         display: block;
     }
 }
-.appShellRoot[data-mobile='true'][data-navbar-open='true'] {
+.root[data-mobile='true'][data-navbar-open='true'] {
     --app-shell-navbar-offset: var(--app-shell-navbar-width);
 }
 .mobileHeader {
@@ -59,14 +59,14 @@
     left: 0;
     background-color: var(--bg-surface);
     border-bottom: 1px solid var(--border-default);
-    padding: 1rem;
+    padding: var(--spacing-md);
     z-index: 999;
 }
 @media (max-width: 61.99em) {
-    .appShellRoot {
+    .root {
         --app-shell-navbar-width: 85px;
     }
-    .appShellMain {
+    .main {
         padding-top: 80px;
     }
     .navbar {
@@ -75,7 +75,7 @@
         top: 64px;
         width: var(--app-shell-navbar-width);
     }
-    .appShellRoot[data-navbar-open='true'] {
+    .root[data-navbar-open='true'] {
         --app-shell-navbar-offset: var(--app-shell-navbar-width);
     }
     .mobileHeader {
@@ -93,8 +93,8 @@
 }
 
 /* Fixed header styles */
-.appShellRoot[data-fixed='true'] {
-    .appShellMain {
+.root[data-fixed='true'] {
+    .main {
         padding-top: 0;
     }
     .header {
@@ -105,8 +105,8 @@
 }
 
 /* Fixed + mobile header styles */
-.appShellRoot[data-fixed='true'][data-mobile='true'] {
-    .appShellMain {
+.root[data-fixed='true'][data-mobile='true'] {
+    .main {
         padding-top: 64px;
     }
     .header {
@@ -141,7 +141,7 @@
 .iconLogo {
     display: flex;
     justify-content: center;
-    padding: 0.75rem 0;
+    padding: var(--spacing-sm) 0;
 }
 .userProfilePictureContainer {
     display: flex;

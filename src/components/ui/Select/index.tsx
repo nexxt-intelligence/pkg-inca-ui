@@ -72,7 +72,7 @@ const Select = ({
     const handleRenderOption: MantineSelectProps['renderOption'] = (item) => {
         if (hasCreatable && item.option.value === props.searchValue) {
             return (
-                <span className={classes.selectCreateLabel}>
+                <span className={classes.createLabel}>
                     {getCreateLabel?.(item.option.value) ??
                         `+ Add ${item.option.value}`}
                 </span>
@@ -102,7 +102,7 @@ const Select = ({
     return (
         <MantineSelect
             classNames={{
-                input: classes.selectInput
+                input: classes.input
             }}
             comboboxProps={{ ...comboboxProps, withinPortal }}
             data={resolvedData}

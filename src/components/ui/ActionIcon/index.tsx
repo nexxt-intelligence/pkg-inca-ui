@@ -17,15 +17,7 @@ export interface ActionIconProps
 
 const ActionIcon = React.forwardRef<HTMLButtonElement, ActionIconProps>(
     (
-        {
-            color,
-            icon,
-            iconRotate,
-            iconSize,
-            size = 'sm',
-            variant,
-            ...props
-        },
+        { color, icon, iconRotate, iconSize, size = 'sm', variant, ...props },
         ref
     ) => {
         return (

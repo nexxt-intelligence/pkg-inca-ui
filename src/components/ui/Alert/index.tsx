@@ -72,11 +72,10 @@ const Alert = ({
     return (
         <MantineAlert
             classNames={{
-                body: classes.alertBody,
-                closeButton: classes.alertCloseButton,
-                icon: hideIcon ? classes.alertIconHide : classes.alertIcon,
-                message: classes.alertMessage,
-                root: hideIcon ? classes.alertRootHide : classes.alertRoot
+                body: classes.body,
+                closeButton: classes.closeButton,
+                icon: hideIcon ? classes.iconHidden : classes.icon,
+                root: hideIcon ? classes.rootNoIcon : classes.root
             }}
             color={displayColor}
             data-color={displayColor}

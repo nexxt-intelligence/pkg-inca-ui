@@ -28,9 +28,9 @@ const NumberInput = ({
     return (
         <MantineNumberInput
             classNames={{
-                control: classes.numberInputControl,
-                input: classes.numberInput,
-                required: classes.numberInputRequired
+                control: classes.control,
+                input: classes.input,
+                required: classes.required
             }}
             data-readonly={readOnly}
             data-variant={variant}
