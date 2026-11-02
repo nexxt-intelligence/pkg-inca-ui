@@ -31,8 +31,7 @@ const CollapsibleContainer = ({
             classNames={{
                 control: classes.control,
                 item: classes.item,
-                label: classes.label,
-                panel: classes.panel
+                label: classes.label
             }}
             defaultValue={defaultValue}
             multiple={false}
