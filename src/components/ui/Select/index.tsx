@@ -62,7 +62,8 @@ const Select = ({
     return (
         <MantineSelect
             classNames={{
-                input: classes.input
+                input: classes.input,
+                item: classes.item
             }}
             creatable={hasCreatable}
             data-readonly={readOnly}

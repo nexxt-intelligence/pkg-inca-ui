@@ -137,6 +137,7 @@ const MultiSelect = ({
         <MantineMultiSelect
             classNames={{
                 input: classes.input,
+                item: classes.item,
                 searchInput: classes.searchInput,
                 values: classes.values
             }}

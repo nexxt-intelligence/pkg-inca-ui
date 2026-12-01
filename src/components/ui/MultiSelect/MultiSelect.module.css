@@ -53,3 +53,16 @@
 .createLabel {
     color: var(--text-accent);
 }
+
+.item:has(> .createLabel):not(:first-child) {
+    position: relative;
+    margin-top: var(--spacing-xs);
+    &::before {
+        content: '';
+        position: absolute;
+        top: calc(var(--spacing-xs) / -2);
+        left: var(--spacing-2xs);
+        right: var(--spacing-2xs);
+        border-top: 1px solid var(--border-default);
+    }
+}
