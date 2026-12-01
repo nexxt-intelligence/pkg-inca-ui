@@ -1,5 +1,11 @@
 # inca-ui
 
+## 7.19.1
+
+### Patch Changes
+
+-   543da6f: feat: add divider above createable on Select and MultiSelect
+
 ## 7.19.0
 
 ### Minor Changes
