@@ -118,7 +118,8 @@ const Select = ({
     return (
         <MantineSelect
             classNames={{
-                input: classes.input
+                input: classes.input,
+                option: classes.option
             }}
             comboboxProps={{ ...comboboxProps, withinPortal }}
             data={resolvedData}
