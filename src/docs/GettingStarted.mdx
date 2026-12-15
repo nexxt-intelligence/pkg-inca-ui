@@ -6,7 +6,7 @@ import { Table } from './DocBlocks';
 
 # Getting Started with inca-ui
 
-_Last updated: 2026-11-03_
+_Last updated: 2026-12-15_
 
 inca-ui is the shared component library for the inca platform. It wraps
 [Mantine](https://mantine.dev) with our theme, design tokens (from Figma) and a set of custom components.
@@ -33,13 +33,14 @@ inca-ui is the shared component library for the inca platform. It wraps
 There are two release tracks. **Install the one that matches your app's React version.**
 
 <Table
-    head={['Branch', 'Stack', 'npm dist-tag', 'Install']}
+    head={['Branch', 'Stack', 'Latest', 'npm dist-tag', 'Install']}
     rows={[
         [
             <code>main</code>,
             <>
                 React 19 / Mantine 9 (<code>9.x</code>)
             </>,
+            <code>9.5.0</code>,
             <code>latest</code>,
             <code>yarn add inca-ui</code>
         ],
@@ -48,6 +49,7 @@ There are two release tracks. **Install the one that matches your app's React ve
             <>
                 React 16 / Mantine 6 (<code>7.x</code>)
             </>,
+            <code>7.20.0</code>,
             <code>legacy</code>,
             <>
                 <code>yarn add inca-ui@legacy</code> (or pin{' '}
@@ -61,8 +63,9 @@ There are two release tracks. **Install the one that matches your app's React ve
     `main` and `v7`.
 -   Never use a major changeset on either branch (patch or minor only): `main` stays on `9.x` and `v7`
     stays on `7.x`.
--   This Storybook is built from `main` (Mantine 9) and is the one we deploy. Components and tokens
-    are the same on `v7`, but Mantine props follow Mantine 6 there (see
+-   You're looking at the **`main` Storybook** (Mantine 9). The `v7` Storybook (Mantine 6) is at
+    [/pkg-inca-ui/v7/](https://nexxt-intelligence.github.io/pkg-inca-ui/v7/). Tokens and most
+    components are the same there, but Mantine props follow Mantine 6 (see
     [Mantine 6 vs 9](#5-mantine-6-vs-9-differences)).
 
 ### What each app uses today
@@ -70,9 +73,9 @@ There are two release tracks. **Install the one that matches your app's React ve
 <Table
     head={['App', 'React', 'inca-ui', 'Track']}
     rows={[
-        ['ui-smartinsight', '19', <code>9.2.0</code>, <code>main</code>],
-        ['portal-client', '16', <code>7.15.0</code>, <code>v7</code>],
-        ['ui-smartprobe', '16', <code>7.15.0</code>, <code>v7</code>],
+        ['ui-smartinsight', '19', <code>9.x</code>, <code>main</code>],
+        ['portal-client', '16', <code>7.x</code>, <code>v7</code>],
+        ['ui-smartprobe', '16', <code>7.x</code>, <code>v7</code>],
         [
             'auth-client',
             '16',
@@ -81,14 +84,7 @@ There are two release tracks. **Install the one that matches your app's React ve
                 outdated → move to <code>v7</code>
             </>
         ],
-        [
-            'dashboard',
-            '16',
-            <code>3.3.1</code>,
-            <>
-                outdated → move to <code>v7</code>
-            </>
-        ],
+        ['dashboard', '16', <code>7.x</code>, <code>v7</code>],
         [
             'quicktag',
             '16',
