@@ -1,0 +1,92 @@
+.target {
+    display: inline-flex;
+}
+
+.dropdown {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    max-height: 360px;
+    padding: var(--spacing-md);
+    border-color: var(--border-default);
+    color: var(--text-default);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-body);
+}
+
+.arrow {
+    border-color: var(--border-default);
+}
+
+.title {
+    margin-bottom: var(--spacing-xs);
+    font-weight: var(--font-weight-medium);
+}
+
+.scroll {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    min-height: 0;
+    overflow-y: auto;
+    /* Push the 4px scrollbar into the right padding so rows line up with the header. */
+    margin-right: calc(var(--spacing-sm) * -1);
+    padding-right: calc(var(--spacing-sm) - 4px);
+    scrollbar-gutter: stable;
+
+    &::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: var(--radius-xl);
+        background-color: var(--text-placeholder);
+    }
+}
+
+.header + .scroll {
+    padding-top: var(--spacing-sm);
+}
+
+/* Firefox has no ::-webkit-scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+    .scroll {
+        scrollbar-color: var(--text-placeholder) transparent;
+        scrollbar-width: thin;
+    }
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+}
+
+.label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.value {
+    flex-shrink: 0;
+    text-align: right;
+}
+
+.header {
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid var(--border-default);
+    color: var(--text-subtle);
+    font-size: var(--font-size-xs);
+}
+
+.total {
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--border-default);
+
+    & .label {
+        color: var(--text-subtle);
+        font-size: var(--font-size-xs);
+    }
+}

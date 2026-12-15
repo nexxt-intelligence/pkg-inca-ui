@@ -102,6 +102,11 @@ export {
     default as Pagination,
     type PaginationProps
 } from './components/ui/Pagination';
+export {
+    default as Popover,
+    type PopoverListItem,
+    type PopoverProps
+} from './components/ui/Popover';
 export { default as Prism, type PrismProps } from './components/ui/Prism';
 export {
     default as Radio,
@@ -266,9 +271,7 @@ export {
     LoadingOverlay,
     type LoadingOverlayProps,
     Overlay,
-    type OverlayProps,
-    Popover,
-    type PopoverProps
+    type OverlayProps
 } from '@mantine/core';
 
 // Typography
