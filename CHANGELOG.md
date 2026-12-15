@@ -1,5 +1,11 @@
 # inca-ui
 
+## 7.20.0
+
+### Minor Changes
+
+-   565b118: feat: add Popover component with List variant
+
 ## 7.19.1
 
 ### Patch Changes
