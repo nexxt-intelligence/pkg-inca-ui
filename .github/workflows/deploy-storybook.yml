@@ -1,9 +1,12 @@
 name: Deploy Storybook to GitHub Pages
 
+# Pages hosts one site, so each run builds both branches: main at /, v7 at /v7/.
+# Keep this file the same on main and v7.
 on:
     push:
         branches:
             - main
+            - v7
     workflow_dispatch:
 
 permissions:
@@ -19,20 +22,41 @@ jobs:
     build:
         runs-on: ubuntu-latest
         steps:
-            - name: Checkout
+            - name: Checkout main
               uses: actions/checkout@v4
+              with:
+                  ref: main
+                  path: main
+
+            - name: Checkout v7
+              uses: actions/checkout@v4
+              with:
+                  ref: v7
+                  path: v7
 
             - name: Setup Node.js
               uses: actions/setup-node@v4
               with:
                   node-version: 20
                   cache: 'yarn'
+                  cache-dependency-path: |
+                      main/yarn.lock
+                      v7/yarn.lock
 
-            - name: Install dependencies
-              run: yarn install --frozen-lockfile
+            - name: Build main Storybook
+              working-directory: main
+              run: |
+                  yarn install --frozen-lockfile
+                  yarn build-storybook
 
-            - name: Build Storybook
-              run: yarn build-storybook
+            - name: Build v7 Storybook
+              working-directory: v7
+              run: |
+                  yarn install --frozen-lockfile
+                  yarn build-storybook
+
+            - name: Put v7 under /v7
+              run: cp -r v7/storybook-static main/storybook-static/v7
 
             - name: Setup Pages
               uses: actions/configure-pages@v4
@@ -40,7 +64,7 @@ jobs:
             - name: Upload artifact
               uses: actions/upload-pages-artifact@v3
               with:
-                  path: ./storybook-static
+                  path: ./main/storybook-static
 
     deploy:
         environment:
