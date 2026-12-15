@@ -1,6 +1,7 @@
 name: Deploy Storybook to GitHub Pages
 
 # Pages hosts one site, so each run builds both branches: main at /, v7 at /v7/.
+# Only main is allowed to deploy, so a push to v7 starts this workflow on main.
 # Keep this file the same on main and v7.
 on:
     push:
@@ -19,7 +20,19 @@ concurrency:
     cancel-in-progress: true
 
 jobs:
+    run-on-main:
+        if: github.ref_name == 'v7'
+        runs-on: ubuntu-latest
+        permissions:
+            actions: write
+        steps:
+            - name: Start deploy on main
+              run: gh workflow run deploy-storybook.yml --ref main --repo ${{ github.repository }}
+              env:
+                  GH_TOKEN: ${{ github.token }}
+
     build:
+        if: github.ref_name != 'v7'
         runs-on: ubuntu-latest
         steps:
             - name: Checkout main
