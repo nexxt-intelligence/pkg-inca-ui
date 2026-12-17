@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
+import { useState } from 'react';
+
 import { AnnouncementBar, AppShell, Icon } from '../../..';
 
 // Temporary example for Storybook: a sample /status.json served as a data: URL, so the
@@ -74,4 +76,22 @@ export const WithAnnouncement: Story = {
     args: {
         announcement: <AnnouncementBar statusUrl={sampleStatusUrl} />
     }
+};
+
+const EditableTitleAppShell = (args: React.ComponentProps<typeof AppShell>) => {
+    const [title, setTitle] = useState('Untitled Dashboard');
+    const [isEditing, setIsEditing] = useState(true);
+    return (
+        <AppShell
+            {...args}
+            headerTitle={title}
+            isHeaderTitleEditing={isEditing}
+            onHeaderTitleChange={setTitle}
+            onHeaderTitleEditingChange={setIsEditing}
+        />
+    );
+};
+
+export const EditableTitle: Story = {
+    render: (args) => <EditableTitleAppShell {...args} />
 };

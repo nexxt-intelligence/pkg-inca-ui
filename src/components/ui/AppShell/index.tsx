@@ -5,6 +5,7 @@ import {
     AppShell as MantineAppShell,
     AppShellProps as MantineAppShellProps,
     NavLinkProps as MantineNavLinkProps,
+    TextInput as MantineTextInput,
     Navbar,
     NavLink,
     Stack,
@@ -64,6 +65,8 @@ export interface AppShellProps extends StrictProps<MantineAppShellProps> {
     headerTitleAddon?: React.ReactNode;
     /** Keeps the header visible while scrolling. */
     isFixedHeader?: boolean;
+    /** Focuses the editable title, e.g. right after creating something, so the cursor is already in it. Needs `onHeaderTitleChange`. */
+    isHeaderTitleEditing?: boolean;
     /** Switches to the mobile layout (top bar with burger menu). */
     isMobile: boolean;
     /** Whether the left navbar is shown. */
@@ -76,6 +79,10 @@ export interface AppShellProps extends StrictProps<MantineAppShellProps> {
     manageProfileUrl?: string;
     /** Main nav links shown in the navbar. */
     navLinkItems: NavLinkItem[];
+    /** Makes the title editable, like the question name editor: an input that looks like the title and is underlined on hover and while editing. Enter or clicking outside saves, Escape cancels. Called with the trimmed title when it changed. */
+    onHeaderTitleChange?: (title: string) => void;
+    /** Called with true when the editable title gets focus and false when it loses it. Use with `isHeaderTitleEditing`. */
+    onHeaderTitleEditingChange?: (isEditing: boolean) => void;
     /** Not used yet. */
     openFeedback?: () => void;
     /** Shows a Help nav link that calls this function. */
@@ -118,12 +125,15 @@ const AppShell = ({ ...props }: AppShellProps) => {
         headerTitle,
         headerTitleAddon,
         isFixedHeader = false,
+        isHeaderTitleEditing,
         isMobile,
         isNavbarOpen,
         logoFull = defaultLogoFull,
         logoIcon = defaultLogoIcon,
         manageProfileUrl,
         navLinkItems,
+        onHeaderTitleChange,
+        onHeaderTitleEditingChange,
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         openFeedback,
         openHelp,
@@ -149,6 +159,29 @@ const AppShell = ({ ...props }: AppShellProps) => {
         observer.observe(element);
         return () => observer.disconnect();
     }, []);
+
+    // Editable title: an input that looks like the title, like the question name editor
+    const titleInputRef = useRef<HTMLInputElement>(null);
+    // What the user typed; null until they type, so the input shows the title
+    const [titleDraft, setTitleDraft] = useState<null | string>(null);
+    const cancelTitleEditRef = useRef(false);
+    const titleValue = titleDraft ?? headerTitle ?? '';
+
+    // The app can put the cursor in the title, e.g. right after creating something
+    useEffect(() => {
+        if (isHeaderTitleEditing) titleInputRef.current?.focus();
+    }, [isHeaderTitleEditing]);
+
+    // Enter and Escape blur the input too, so every edit ends here once
+    const finishTitleEdit = () => {
+        const title = titleValue.trim();
+        if (!cancelTitleEditRef.current && title && title !== headerTitle) {
+            onHeaderTitleChange?.(title);
+        }
+        cancelTitleEditRef.current = false;
+        setTitleDraft(null);
+        onHeaderTitleEditingChange?.(false);
+    };
 
     const navLinkBottomItems = [
         openHelp && {
@@ -288,9 +321,57 @@ const AppShell = ({ ...props }: AppShellProps) => {
                         </Group>
                         <Group position="apart">
                             <Group spacing="xs">
-                                <Title className={classes.title} size="h2">
-                                    {headerTitle}
-                                </Title>
+                                {onHeaderTitleChange ? (
+                                    <MantineTextInput
+                                        aria-label="Title"
+                                        classNames={{
+                                            input: classes.titleInput
+                                        }}
+                                        onBlur={finishTitleEdit}
+                                        onChange={(
+                                            event: React.ChangeEvent<HTMLInputElement>
+                                        ) =>
+                                            setTitleDraft(
+                                                event.currentTarget.value
+                                            )
+                                        }
+                                        onFocus={(
+                                            event: React.FocusEvent<HTMLInputElement>
+                                        ) => {
+                                            event.currentTarget.select();
+                                            onHeaderTitleEditingChange?.(true);
+                                        }}
+                                        onKeyDown={(
+                                            event: React.KeyboardEvent<HTMLInputElement>
+                                        ) => {
+                                            if (event.key === 'Escape') {
+                                                cancelTitleEditRef.current =
+                                                    true;
+                                            }
+                                            if (
+                                                event.key === 'Enter' ||
+                                                event.key === 'Escape'
+                                            ) {
+                                                event.currentTarget.blur();
+                                            }
+                                        }}
+                                        ref={titleInputRef}
+                                        // Fits the text, so it reads like the title
+                                        styles={{
+                                            input: {
+                                                width: `${
+                                                    titleValue.length + 1
+                                                }ch`
+                                            }
+                                        }}
+                                        value={titleValue}
+                                        variant="unstyled"
+                                    />
+                                ) : (
+                                    <Title className={classes.title} size="h2">
+                                        {headerTitle}
+                                    </Title>
+                                )}
                                 {headerTitleAddon}
                             </Group>
                             <Group spacing="sm">{headerRightContent}</Group>

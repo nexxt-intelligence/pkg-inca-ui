@@ -33,6 +33,22 @@
 .title {
     color: var(--text-medium);
 }
+/* Editable title: an input that looks like the title, underlined on hover and while editing */
+.titleInput {
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--text-medium);
+    font-size: var(--mantine-h2-font-size);
+    font-weight: var(--mantine-heading-font-weight);
+    line-height: var(--line-height-heading);
+}
+.titleInput:hover,
+.titleInput:focus {
+    border-bottom-color: var(--border-accent);
+}
 
 /* Mobile header styles */
 .root[data-mobile='true'] {
