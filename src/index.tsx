@@ -240,6 +240,8 @@ export {
 
 // Data display
 export {
+    Avatar,
+    type AvatarProps,
     BackgroundImage,
     type BackgroundImageProps,
     Card,
