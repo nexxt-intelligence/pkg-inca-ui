@@ -1,5 +1,11 @@
 # inca-ui
 
+## 7.20.3
+
+### Patch Changes
+
+-   a41003f: feat: re-export Mantine Avatar
+
 ## 7.20.2
 
 ### Patch Changes
