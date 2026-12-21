@@ -83,10 +83,6 @@ export interface AppShellProps extends StrictProps<MantineAppShellProps> {
     onHeaderTitleChange?: (title: string) => void;
     /** Called with true when the editable title gets focus and false when it loses it. Use with `isHeaderTitleEditing`. */
     onHeaderTitleEditingChange?: (isEditing: boolean) => void;
-    /** Not used yet. */
-    openFeedback?: () => void;
-    /** Shows a Help nav link that calls this function. */
-    openHelp?: () => void;
     /** Called with the URL when a nav link is clicked. */
     setActiveLink: (url: string) => void;
     /** Shows the Privacy / Terms footer. */
@@ -134,9 +130,6 @@ const AppShell = ({ ...props }: AppShellProps) => {
         navLinkItems,
         onHeaderTitleChange,
         onHeaderTitleEditingChange,
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        openFeedback,
-        openHelp,
         setActiveLink,
         showFooter = true,
         signOut,
@@ -184,11 +177,6 @@ const AppShell = ({ ...props }: AppShellProps) => {
     };
 
     const navLinkBottomItems = [
-        openHelp && {
-            icon: <Icon size="md" type="IconHelp" />,
-            label: 'Help',
-            onClick: openHelp
-        },
         (userFirstName || userProfilePicture) && {
             icon: userProfilePicture ? (
                 <span className={classes.userProfilePictureContainer}>

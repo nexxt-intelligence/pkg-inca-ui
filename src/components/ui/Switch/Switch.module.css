@@ -1,5 +1,15 @@
+.thumb {
+    left: 0.1875rem;
+    border-color: transparent;
+}
+input:checked + * > .thumb {
+    left: calc(100% - 0.875rem - 0.1875rem);
+}
 .track {
     cursor: pointer;
+}
+.trackNoBorder {
+    border-color: transparent;
 }
 .label,
 .description,

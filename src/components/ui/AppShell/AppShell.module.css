@@ -113,6 +113,8 @@
 }
 .navLinkRoot {
     flex-direction: column;
+    gap: var(--spacing-3xs);
+    padding: var(--spacing-xs);
     text-align: center;
     &[data-active] {
         border-right: 3px solid var(--border-accent);
@@ -129,13 +131,16 @@
     margin-right: 0;
 }
 .navLinkLabel {
-    font-size: 11px;
-    line-height: normal;
+    display: block;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-body);
 }
 .iconLogo {
     display: flex;
     justify-content: center;
-    padding: var(--spacing-sm) 0;
+    align-items: center;
+    height: 58px;
 }
 .userProfilePictureContainer {
     display: flex;

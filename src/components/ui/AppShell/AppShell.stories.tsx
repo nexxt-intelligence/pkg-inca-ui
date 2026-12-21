@@ -19,28 +19,33 @@ const sampleStatusUrl = `data:application/json,${encodeURIComponent(
 
 const mockNavLinkItems = [
     {
-        icon: <Icon size="md" type="IconDashboard" />,
-        label: 'Dashboard',
-        url: '/dashboard'
+        icon: <Icon size="md" type="IconHome" />,
+        label: 'Home',
+        url: '/home'
     },
     {
-        icon: <Icon size="md" type="IconFolder" />,
-        label: 'Projects',
-        url: '/projects'
+        icon: <Icon size="md" type="IconDeviceDesktopAnalytics" />,
+        label: 'Project Directory',
+        url: '/projectdirectory'
     },
     {
-        icon: <Icon size="md" type="IconSettings" />,
-        label: 'Settings',
-        url: '/settings'
+        icon: <Icon size="md" type="IconTopologyRing2" />,
+        label: 'SmartCoding Directory',
+        url: '/smartcoding'
+    },
+    {
+        icon: <Icon size="md" type="IconMessageCircleQuestion" />,
+        label: 'SmartProbe Directory',
+        url: '/smartprobe'
     }
 ];
 
 const meta = {
     args: {
-        activeLink: '/dashboard',
+        activeLink: '/home',
         children: 'Main content area',
         headerSubtitle: 'Hello, John!',
-        headerTitle: 'Dashboard',
+        headerTitle: 'Welcome to inca',
         isMobile: false,
         isNavbarOpen: true,
         navLinkItems: mockNavLinkItems,
@@ -80,7 +85,7 @@ export const WithAnnouncement: Story = {
 
 const EditableTitleAppShell = (args: React.ComponentProps<typeof AppShell>) => {
     const [title, setTitle] = useState('Untitled Dashboard');
-    const [isEditing, setIsEditing] = useState(true);
+    const [isEditing, setIsEditing] = useState(false);
     return (
         <AppShell
             {...args}

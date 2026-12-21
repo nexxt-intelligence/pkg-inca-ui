@@ -41,7 +41,10 @@ const Switch = ({
                 description: classes.description,
                 error: classes.error,
                 label: classes.label,
-                track: classes.track
+                thumb: classes.thumb,
+                track: props.error
+                    ? classes.track
+                    : `${classes.track} ${classes.trackNoBorder}`
             }}
             label={
                 label ? (
