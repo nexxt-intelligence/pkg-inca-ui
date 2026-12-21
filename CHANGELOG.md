@@ -1,5 +1,11 @@
 # inca-ui
 
+## 7.20.2
+
+### Patch Changes
+
+-   a0c426d: fix: clean up AppShell and Switch ui
+
 ## 7.20.1
 
 ### Patch Changes
