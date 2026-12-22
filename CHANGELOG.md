@@ -1,5 +1,11 @@
 # inca-ui
 
+## 7.20.4
+
+### Patch Changes
+
+-   6b3ddea: feat: use Avatar for the AppShell profile nav link, with initials fallback
+
 ## 7.20.3
 
 ### Patch Changes
