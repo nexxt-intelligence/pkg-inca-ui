@@ -142,17 +142,13 @@
     align-items: center;
     height: 58px;
 }
-.userProfilePictureContainer {
-    display: flex;
-    border-radius: 50%;
+.navAvatar {
     border: 1px solid var(--border-default);
-    overflow: hidden;
-    width: 22px;
-    height: 22px;
 }
-.userProfilePicture {
-    max-width: 100%;
-    height: auto;
+.navAvatarPlaceholder {
+    border: none;
+    background-color: var(--icon-subtle);
+    color: var(--text-inverse);
 }
 
 .hidden {

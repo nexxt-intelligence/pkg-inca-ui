@@ -1,4 +1,5 @@
 import {
+    Avatar,
     Box,
     Burger,
     Group,
@@ -93,6 +94,8 @@ export interface AppShellProps extends StrictProps<MantineAppShellProps> {
     toggleNavbar: () => void;
     /** Shown as the label of the profile nav link. */
     userFirstName?: string;
+    /** Used with `userFirstName` for the profile avatar's initials when there's no picture. */
+    userLastName?: string;
     /** Image URL for the profile nav link. */
     userProfilePicture?: string;
 }
@@ -135,6 +138,7 @@ const AppShell = ({ ...props }: AppShellProps) => {
         signOut,
         toggleNavbar,
         userFirstName,
+        userLastName,
         userProfilePicture,
         ...mantineAppShellProps
     } = props;
@@ -178,15 +182,22 @@ const AppShell = ({ ...props }: AppShellProps) => {
 
     const navLinkBottomItems = [
         (userFirstName || userProfilePicture) && {
-            icon: userProfilePicture ? (
-                <span className={classes.userProfilePictureContainer}>
-                    <img
-                        className={classes.userProfilePicture}
-                        src={userProfilePicture}
-                    />
-                </span>
-            ) : (
-                <Icon size="md" type="IconUserCircle" />
+            // Falls back to initials when there's no picture or it fails to load
+            icon: (
+                <Avatar
+                    classNames={{
+                        placeholder: classes.navAvatarPlaceholder,
+                        root: classes.navAvatar
+                    }}
+                    radius="xl"
+                    size={20}
+                    src={userProfilePicture || null}
+                    variant="outline"
+                >
+                    {`${userFirstName?.[0] ?? ''}${
+                        userLastName?.[0] ?? ''
+                    }`.toUpperCase()}
+                </Avatar>
             ),
             label: userFirstName ? userFirstName : 'Profile',
             onClick: () => setActiveLink(manageProfileUrl || '/manage-profile')

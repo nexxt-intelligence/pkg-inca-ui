@@ -52,7 +52,8 @@ const meta = {
         setActiveLink: (url: string) => console.log('Navigate to:', url),
         signOut: () => console.log('Sign out'),
         toggleNavbar: () => console.log('Toggle navbar'),
-        userFirstName: 'John'
+        userFirstName: 'John',
+        userLastName: 'Doe'
     },
     argTypes: {
         activeLink: { control: 'text' },
@@ -63,6 +64,7 @@ const meta = {
         isNavbarOpen: { control: 'boolean' },
         showFooter: { control: 'boolean' },
         userFirstName: { control: 'text' },
+        userLastName: { control: 'text' },
         userProfilePicture: { control: 'text' }
     },
     component: AppShell,
